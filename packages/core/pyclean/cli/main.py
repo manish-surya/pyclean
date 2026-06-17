@@ -21,6 +21,12 @@ from pyclean.cli.commands.doctor import doctor
 from pyclean.cli.commands.init import init
 from pyclean.cli.commands.health import health
 from pyclean.cli.commands.deps import deps
+from pyclean.cli.commands.security import security
+from pyclean.cli.commands.deadcode import deadcode
+from pyclean.cli.commands.coverage import coverage
+from pyclean.cli.commands.test import test
+from pyclean.cli.commands.benchmark import benchmark
+from pyclean.cli.commands.profile import profile
 
 app = typer.Typer(
     name="pyclean",
@@ -40,6 +46,12 @@ app.command("doctor", help="Check your Python environment.")(doctor)
 app.command("init", help="Initialize PyClean config in the current project.")(init)
 app.command("health", help="Show a project health dashboard with weighted scores.")(health)
 app.command("deps", help="Analyse project dependencies — versions, outdated, unused.")(deps)
+app.command("security", help="Scan for security vulnerabilities via Bandit.")(security)
+app.command("deadcode", help="Detect dead code via Vulture.")(deadcode)
+app.command("coverage", help="Measure test coverage via coverage.py.")(coverage)
+app.command("test", help="Run tests via pytest with a Rich summary.")(test)
+app.command("benchmark", help="Micro-benchmark Python code via timeit.")(benchmark)
+app.command("profile", help="Profile a Python script via cProfile.")(profile)
 
 
 def _version_callback(value: bool) -> None:
