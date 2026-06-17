@@ -1,6 +1,46 @@
 # Changelog
 
-## [Unreleased] — v0.5.0 (develop/v0.5.0)
+## [Unreleased] — v0.6.0 (develop/v0.6.0)
+
+### New Commands
+
+- **`pyclean security`** — Bandit-backed security scanner. Runs Bandit with JSON output, filters by `--min-severity` (LOW/MEDIUM/HIGH) and `--min-confidence`. Rich table sorted by severity rank (HIGH first). `--json` for editor integration. Exit 1 when HIGH or MEDIUM issues exist.
+
+- **`pyclean deadcode`** — Vulture-backed dead code detector. Parses vulture text output via regex (handles function/class/variable/import/method/attribute/property kinds). `--min-confidence` filter (default 60). Rich table grouped by kind with colour-coded confidence labels. Exit 1 on high-confidence (≥90%) findings.
+
+- **`pyclean coverage`** — pytest-cov-backed coverage measurement. Auto-detects source root (src layout → top-level packages → `.`). `--source` override. `--threshold` enforcement with exit 1 on failure. Per-file table with 20-cell block progress bars and missing-line lists. JSON report written to temp file and cleaned up after parse.
+
+- **`pyclean test`** — pytest runner with Rich summary. Primary path via `pytest-json-report` for structured data; fallback regex-parses `-v` text output (handles `SKIPPED (reason)` annotations). `-k` keyword and `-m` marker filters. `--watch` re-runs every 5 s. Exit 1 on any failure or error.
+
+- **`pyclean benchmark`** — `timeit`-based micro-benchmarking (no external tool). `--stmt` for inline expressions or a file argument for script timing. `--number`/`--repeat` control. Reports best/mean/worst/stdev in auto-scaled µs/ms/s. Visual normalised bar chart (worst = 20 cells). `--json` suppresses Rich output and emits pure JSON.
+
+- **`pyclean profile`** — `cProfile`+`pstats`-based profiler (no external tool). Accepts any `.py` script. `--top N` hotspots, `--sort` by cumulative/tottime/calls/filename. Top 3 rows highlighted red/yellow. `--json` suppresses Rich output and emits pure JSON.
+
+### Models
+
+- `SecurityIssue`, `SecurityReport`: severity/confidence rank, color, location; `passed` = no HIGH or MEDIUM; `summary` string
+- `DeadCodeItem`, `DeadCodeReport`: confidence labels/colors; `high_confidence` filter (≥90); `by_kind` dict; `passed` = no high-confidence items
+- `FileCoverage`, `CoverageReport`: per-file executed/missing lines, 20-cell block bar, threshold enforcement, `passed` property
+- `TestResult`, `TestReport`: `short_id` (last two `::` segments), status icons/colors; `failed` includes both `failed` and `error`; `success` = tool available and no failures
+
+### Integrations
+
+- `BanditIntegration`: `--version` probe for availability; JSON mode scan; filters by `severity_rank` and `confidence_rank`
+- `VultureIntegration`: regex parser `r"^(.+?):(\d+): unused (\w+) '([^']+)' \((\d+)% confidence\)$"`; maps vulture kind strings to `DeadCodeType`
+
+### Bug Fixes
+
+- Fixed SKIPPED fallback-parser regex: `SKIPPED (reason)` lines were not matched because regex required `\s+\[` immediately after status
+- Fixed benchmark and profile `--json` mode: suppressed `console.print()` calls that contaminated JSON stdout
+
+### Testing
+
+- 79 new tests: `test_security.py` (22), `test_deadcode.py` (20), `test_testing.py` (20), `test_cli_v06.py` (17)
+- Total: **259 passed, 1 skipped**
+
+---
+
+## [v0.5.0] — develop/v0.5.0
 
 ### New Commands
 
