@@ -1,5 +1,53 @@
 # Changelog
 
+## [Unreleased] — v0.5.0 (develop/v0.5.0)
+
+### New Commands
+
+- **`pyclean health`** — Project Health Dashboard. Runs 5 concurrent quality checks and produces a weighted score (0–100):
+  - Formatting (20%) via Ruff format
+  - Linting (35%) via Ruff check — issue density per 100 lines
+  - Type Safety (20%) via `ty` or annotation heuristic fallback
+  - Security (15%) via Bandit severity-weighted scoring
+  - Dead Code (10%) via Ruff F4xx unused imports
+  - Rich terminal output: ASCII score ring, category bars, per-category labels (Excellent/Good/Fair/Needs Work/Poor), auto-generated recommendations. `--json` for editor integration. `--watch` re-runs every 30s. `--quiet` for CI score-only output.
+
+- **`pyclean deps`** — Dependency Analyser. Parses `pyproject.toml` or `requirements.txt`, enriches with `pip list --outdated`, detects unused imports via Ruff F401.
+  - Rich table: package name, declared version, installed, latest, status badge, dev flag
+  - `--outdated` to filter to only outdated packages
+  - `--json` for structured output; exit code 1 when outdated packages exist
+  - Panels for unused imports and upgrade suggestions
+
+### VS Code Dashboard
+
+- **`DashboardPanel`** (`src/ui/dashboard/DashboardPanel.ts`) — full webview panel:
+  - Animated SVG health score ring with per-score colour (green/yellow/orange/red)
+  - Category breakdown grid with progress bars
+  - Quick-action buttons: Clean, Fix, Lint, Modernize, Doctor, Deps — all open a terminal and run the command
+  - Auto-generated recommendations list
+  - Auto-refreshes on Python file save
+  - Graceful fallback HTML for legacy mode (package not installed)
+  - Accessible via `pyclean.openDashboard` command and the existing `pyclean.health` command
+
+### Models
+
+- `CategoryScore`: added `total` field, `color` computed property, `model_config`
+- `HealthReport`: replaced `project: str` with `project_root: Path`; added `files_scanned`, `duration_ms`, `generated_at`; `recommendations` is now a computed `@property` (not a stored field) — auto-generates from lowest-scoring categories
+- `Dependency`, `DepsReport`: new models with `outdated`, `up_to_date`, `unknown` filter properties and `summary` string
+
+### Engine
+
+- `HealthEngine`: `ThreadPoolExecutor(max_workers=4)` runs all 5 scoring methods concurrently. Missing tools return neutral score (50) not 0.
+- `DepsEngine`: parse → pip-enrich → Ruff unused-import detection pipeline
+
+### Testing
+
+- 63 new tests: `test_health.py` (29), `test_deps.py` (21), `test_cli_v05.py` (13)
+- Covers: CategoryScore clamping/bars/labels/colors, HealthReport weighted average, HealthEngine concurrency, DepsEngine parsing (pyproject + requirements), DepsEngine.run() enrichment, CLI JSON output, exit codes, quiet mode, outdated filtering
+- Total: **180 passed, 1 skipped**
+
+---
+
 ## [Unreleased] — v0.4.0 (develop/v0.4.0)
 
 ### New Commands
