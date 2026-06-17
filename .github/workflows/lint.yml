@@ -1,0 +1,38 @@
+name: Lint
+
+on:
+  push:
+    branches: ["main", "develop/**"]
+  pull_request:
+    branches: ["main", "develop/**"]
+
+jobs:
+  ruff:
+    name: Ruff (lint + format check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v1
+        with:
+          args: "check packages/core/pyclean"
+      - uses: astral-sh/ruff-action@v1
+        with:
+          args: "format --check packages/core/pyclean"
+
+  typecheck:
+    name: Type check (ty)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        working-directory: packages/core
+        run: |
+          pip install -e ".[dev]"
+          pip install ty
+      - name: Run ty
+        working-directory: packages/core
+        run: ty check pyclean || true   # non-blocking until ty is stable

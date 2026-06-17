@@ -1,0 +1,106 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+  id-token: write   # for PyPI trusted publishing
+
+jobs:
+  # ── Guard: tests must pass before publishing ───────────────────────────────
+  test:
+    name: Pre-publish tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install + test
+        working-directory: packages/core
+        run: |
+          pip install -e ".[dev]"
+          python -m pytest --no-cov -q
+
+  # ── PyPI publish ───────────────────────────────────────────────────────────
+  pypi:
+    name: Publish to PyPI
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/pyclean/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build distribution
+        working-directory: packages/core
+        run: |
+          pip install build
+          python -m build
+      - name: Publish to PyPI (trusted publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/core/dist/
+
+  # ── VS Code extension publish ──────────────────────────────────────────────
+  vscode:
+    name: Publish VS Code extension
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install vsce
+        run: npm install -g @vscode/vsce ovsx
+      - name: Install extension dependencies
+        working-directory: packages/vscode-extension
+        run: npm ci
+      - name: Package extension
+        working-directory: packages/vscode-extension
+        run: vsce package --no-dependencies
+      - name: Publish to VS Code Marketplace
+        working-directory: packages/vscode-extension
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: vsce publish --no-dependencies --pat "$VSCE_PAT"
+      - name: Publish to Open VSX
+        working-directory: packages/vscode-extension
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: ovsx publish *.vsix --pat "$OVSX_PAT"
+
+  # ── GitHub Release ─────────────────────────────────────────────────────────
+  github-release:
+    name: Create GitHub Release
+    needs: [pypi, vscode]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract changelog section
+        id: changelog
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # Extract the section for this version from CHANGELOG.md
+          awk "/^## \[v?${VERSION}\]/,/^## \[/" CHANGELOG.md \
+            | head -n -1 | tail -n +2 > release_notes.txt
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+      - name: Upload .vsix artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyclean-vscode-${{ steps.changelog.outputs.VERSION }}.vsix
+          path: packages/vscode-extension/*.vsix
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release_notes.txt
+          files: packages/vscode-extension/*.vsix
+          generate_release_notes: false
