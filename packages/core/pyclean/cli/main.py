@@ -1,0 +1,69 @@
+"""
+PyClean CLI root.
+
+All commands are registered here and forwarded to submodules.
+Run `pyclean --help` for usage.
+"""
+
+from __future__ import annotations
+
+import typer
+from rich.panel import Panel
+
+from pyclean import __version__
+from pyclean.cli.console import console
+from pyclean.cli.commands.clean import clean
+from pyclean.cli.commands.lint import lint
+from pyclean.cli.commands.fix import fix
+from pyclean.cli.commands.doctor import doctor
+from pyclean.cli.commands.init import init
+
+app = typer.Typer(
+    name="pyclean",
+    help="The Python Code Quality Platform.",
+    add_completion=True,
+    rich_markup_mode="rich",
+    no_args_is_help=True,
+)
+
+# Register commands directly (avoids sub-typer group issues in Typer 0.13+)
+app.command("clean", help="Format and fix Python code.")(clean)
+app.command("lint", help="Report lint issues without modifying code.")(lint)
+app.command("fix", help="Auto-fix lint issues in place.")(fix)
+app.command("doctor", help="Check your Python environment.")(doctor)
+app.command("init", help="Initialize PyClean config in the current project.")(init)
+
+
+def _version_callback(value: bool) -> None:
+    if value:
+        console.print(
+            Panel(
+                f"[bold]PyClean[/bold] [dim]v{__version__}[/dim]\n"
+                "[dim]The Python Code Quality Platform[/dim]",
+                border_style="blue",
+                padding=(0, 2),
+            )
+        )
+        raise typer.Exit()
+
+
+@app.callback()
+def main(
+    version: bool = typer.Option(
+        None,
+        "--version",
+        "-V",
+        callback=_version_callback,
+        is_eager=True,
+        help="Show version and exit.",
+    ),
+) -> None:
+    """
+    [bold]PyClean[/bold] — The Python Code Quality Platform.
+
+    Format, lint, analyze, modernize, and maintain Python projects.
+    """
+
+
+if __name__ == "__main__":
+    app()
