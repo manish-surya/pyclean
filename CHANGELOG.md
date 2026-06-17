@@ -1,6 +1,55 @@
 # Changelog
 
-## [Unreleased] — v0.7.0 (develop/v0.7.0)
+## [v1.0.0] — 2026-06-17 — Production Release 🎉
+
+### Highlights
+
+PyClean 1.0.0 is the first production-stable release. The architecture is complete, the API is stable, and PyClean is ready for enterprise use.
+
+### Plugin SDK
+
+- **`PyCleanPlugin`** base class: override any combination of 11 hooks (`setup`, `teardown`, `on_doctor`, `on_before_clean`, `on_after_clean`, `on_before_lint`, `on_after_lint`, `on_before_security`, `on_after_security`, `on_before_report`, `on_after_report`, `get_commands`)
+- **`PluginRegistry`**: loads plugins from `pyclean.plugins` entry point group; `call_hook()` dispatches with full exception isolation (a crashing plugin never crashes PyClean); `count`, `is_loaded()`, `discover()`, `setup_all()`, `teardown_all()`
+- **`HookResult`**: `ok()` / `fail()` factory methods; carries messages, typed data dict, exit_code
+- **`PluginMetadata`**: name, version, description, author, requires_pyclean, homepage
+- Global registry helpers: `get_registry()` (singleton) and `reset_registry()` (for testing)
+- Public re-exports from `pyclean.plugin`: `PyCleanPlugin`, `PluginMetadata`, `HookResult`, `PluginRegistry`
+
+### GitHub Actions CI/CD
+
+- **`test.yml`**: matrix over Python 3.10 / 3.11 / 3.12 / 3.13 × ubuntu / macos / windows-latest; concurrency cancel-in-progress; Codecov upload on ubuntu+3.12
+- **`lint.yml`**: Ruff check + format via `astral-sh/ruff-action@v1`; `ty` typecheck (non-blocking)
+- **`publish.yml`**: tag-triggered (`v*.*.*`); jobs: `test` → `pypi` (trusted publishing, no tokens) + `vscode` (vsce + ovsx) → `github-release` (changelog-section extracted by awk)
+
+### Documentation
+
+- Complete README rewrite with shields.io badges, command table (16 commands), health score weights, interactive review demo, CI YAML example, Plugin SDK example, architecture diagram, roadmap
+- MkDocs Material site structure for **pyclean.dev**: dark/light toggle, `docs/index.md`, `docs/getting-started/installation.md`, `docs/plugins/index.md`
+- `mkdocs.yml` with full navigation, Material theme, code copy, search, Git revision dates
+
+### Package (`packages/core/pyproject.toml`)
+
+- Version: `1.0.0`
+- `Development Status :: 5 - Production/Stable`
+- Docs extras (`mkdocs-material`, `mkdocs-git-revision-date-localized-plugin`)
+- Changelog URL, `pyclean.plugins` entry-point group scaffold
+- Python requires: `>=3.10`
+
+### API Stability
+
+The following modules are now part of the stable public API:
+- `pyclean.plugin` — Plugin SDK
+- `pyclean.models` — All data models
+- `pyclean.engine` — Core engine interfaces
+
+### Testing
+
+- 33 new tests: `test_plugin.py` — TestHookResult (7), TestPluginMetadata (2), TestPyCleanPlugin (5), TestPluginRegistry (14), TestGlobalRegistry (3), TestPluginSdkPublicApi (1)
+- Total: **341 passed, 1 skipped** (across all milestones v0.3.0–v1.0.0)
+
+---
+
+## [v0.7.0] — develop/v0.7.0 — Report Engine
 
 ### New Command
 
