@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field, field_validator
+from datetime import datetime, timezone
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class CategoryScore(BaseModel):
-    """Score for a single quality category."""
+    """Score for a single quality category (0–100)."""
+
+    model_config = ConfigDict(populate_by_name=True)
 
     name: str
-    score: float  # 0–100
+    score: float  # 0–100, clamped
     weight: float = 1.0
     details: str = ""
-    trend: float | None = None  # +/- change vs. last run
+    trend: float | None = None  # +/- vs last run
     issues: int = 0
+    total: int = 0  # files or lines scanned for this category
 
     @field_validator("score")
     @classmethod
@@ -22,30 +28,49 @@ class CategoryScore(BaseModel):
 
     @property
     def bar(self) -> str:
-        """ASCII progress bar for terminal output."""
+        """20-cell block progress bar."""
         filled = int(self.score / 5)
         return "█" * filled + "░" * (20 - filled)
 
     @property
     def label(self) -> str:
-        if self.score >= 95:
+        s = self.score
+        if s >= 95:
             return "Excellent"
-        elif self.score >= 85:
+        elif s >= 85:
             return "Good"
-        elif self.score >= 70:
+        elif s >= 70:
             return "Fair"
-        elif self.score >= 50:
+        elif s >= 50:
             return "Needs Work"
         return "Poor"
+
+    @property
+    def color(self) -> str:
+        """Rich color for terminal output."""
+        s = self.score
+        if s >= 85:
+            return "bold green"
+        elif s >= 70:
+            return "yellow"
+        elif s >= 50:
+            return "bold yellow"
+        return "bold red"
 
 
 class HealthReport(BaseModel):
     """Overall project health report aggregated from all categories."""
 
-    project: str = "."
+    model_config = ConfigDict(populate_by_name=True)
+
     categories: list[CategoryScore] = Field(default_factory=list)
-    recommendations: list[str] = Field(default_factory=list)
-    version: str = "0.3.0"
+    project_root: Path = Field(default_factory=Path)
+    files_scanned: int = 0
+    duration_ms: int = 0
+    version: str = "0.5.0"
+    generated_at: str = Field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+    )
 
     @property
     def overall_score(self) -> float:
@@ -58,18 +83,47 @@ class HealthReport(BaseModel):
 
     @property
     def overall_label(self) -> str:
-        score = self.overall_score
-        if score >= 95:
+        s = self.overall_score
+        if s >= 95:
             return "Excellent"
-        elif score >= 85:
+        elif s >= 85:
             return "Good"
-        elif score >= 70:
+        elif s >= 70:
             return "Fair"
-        elif score >= 50:
+        elif s >= 50:
             return "Needs Work"
         return "Poor"
+
+    @property
+    def overall_color(self) -> str:
+        s = self.overall_score
+        if s >= 85:
+            return "bold green"
+        elif s >= 70:
+            return "yellow"
+        elif s >= 50:
+            return "bold yellow"
+        return "bold red"
 
     @property
     def overall_bar(self) -> str:
         filled = int(self.overall_score / 5)
         return "█" * filled + "░" * (20 - filled)
+
+    @property
+    def recommendations(self) -> list[str]:
+        """Auto-generate recommendations from category scores."""
+        recs: list[str] = []
+        for cat in sorted(self.categories, key=lambda c: c.score):
+            if cat.score < 70:
+                if cat.name == "Formatting":
+                    recs.append("Run `pyclean clean` to fix formatting issues")
+                elif cat.name == "Linting":
+                    recs.append("Run `pyclean fix` to auto-fix lint issues, then `pyclean review` for manual review")
+                elif cat.name == "Type Safety":
+                    recs.append("Add type annotations and run `pip install ty` for type checking")
+                elif cat.name == "Security":
+                    recs.append("Run `pip install bandit && pyclean security` to audit security issues")
+                elif cat.name == "Dead Code":
+                    recs.append("Run `pyclean fix --select F4` to remove unused imports")
+        return recs[:3]  # top 3 most impactful

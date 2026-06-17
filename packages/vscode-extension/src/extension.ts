@@ -17,6 +17,7 @@ import { formatPython, checkSyntaxOnly, checkPythonFull, ensureToolsAvailable } 
 import { getActivePythonEditor, getSelectedOrFullRange } from './utils';
 import { showInteractivePreview } from './preview';
 import { PyCleanSidebarProvider } from './ui/sidebar/SidebarProvider';
+import { DashboardPanel } from './ui/dashboard/DashboardPanel';
 
 const output = vscode.window.createOutputChannel('PyClean');
 let statusBarItem: vscode.StatusBarItem;
@@ -48,6 +49,10 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('pyclean.doctor', () => runDoctor()),
     vscode.commands.registerCommand('pyclean.health', () => runHealth()),
     vscode.commands.registerCommand('pyclean.report', () => runReport()),
+    // v0.5.0 — Dashboard
+    vscode.commands.registerCommand('pyclean.openDashboard', () =>
+      DashboardPanel.createOrShow(context.extensionUri)
+    ),
   );
 
   // Listeners
@@ -66,7 +71,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   // Detect and log engine mode
   engineClient.getMode().then(mode => {
-    output.appendLine(`PyClean v0.3.0 activated. Engine mode: ${mode}`);
+    output.appendLine(`PyClean v0.5.0 activated. Engine mode: ${mode}`);
     if (mode === 'legacy') {
       output.appendLine(
         'Tip: install the PyClean Python package for full features:\n  pip install pyclean'
@@ -237,14 +242,8 @@ async function runDoctor(): Promise<void> {
 }
 
 async function runHealth(): Promise<void> {
-  const mode = await engineClient.getMode();
-  if (mode === 'legacy') {
-    vscode.window.showInformationMessage('PyClean Health requires the PyClean Python package. Run: pip install pyclean');
-    return;
-  }
-  const t = vscode.window.createTerminal({ name: 'PyClean' });
-  t.show();
-  t.sendText('pyclean health');
+  // Open the rich Dashboard panel (falls back gracefully for legacy mode)
+  vscode.commands.executeCommand('pyclean.openDashboard');
 }
 
 async function runReport(): Promise<void> {

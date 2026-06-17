@@ -19,6 +19,8 @@ from pyclean.cli.commands.modernize import modernize
 from pyclean.cli.commands.review import review
 from pyclean.cli.commands.doctor import doctor
 from pyclean.cli.commands.init import init
+from pyclean.cli.commands.health import health
+from pyclean.cli.commands.deps import deps
 
 app = typer.Typer(
     name="pyclean",
@@ -36,6 +38,8 @@ app.command("modernize", help="Upgrade Python syntax to a target version.")(mode
 app.command("review", help="Interactively review proposed changes before applying.")(review)
 app.command("doctor", help="Check your Python environment.")(doctor)
 app.command("init", help="Initialize PyClean config in the current project.")(init)
+app.command("health", help="Show a project health dashboard with weighted scores.")(health)
+app.command("deps", help="Analyse project dependencies — versions, outdated, unused.")(deps)
 
 
 def _version_callback(value: bool) -> None:
