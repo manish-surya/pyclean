@@ -1,0 +1,14 @@
+node_modules/
+out/
+*.vsix
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+dist/
+*.egg-info/
+.ruff_cache/
+.coverage
+htmlcov/
+.pytest_cache/

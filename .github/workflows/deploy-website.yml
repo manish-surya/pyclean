@@ -1,0 +1,58 @@
+# ──────────────────────────────────────────────────────────────
+# Deploy PyClean landing page to GitHub Pages
+#
+# Triggers:  push to main (website/ changes)
+#            manual dispatch
+#
+# Result:    https://manish-surya.github.io/pyclean/
+# ──────────────────────────────────────────────────────────────
+name: Deploy Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy-website.yml"
+  workflow_dispatch:
+
+# Allow only one concurrent deployment; cancel in-progress runs
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# Required permissions for GitHub Pages deployment
+permissions:
+  contents: read
+  pages:    write
+  id-token: write
+
+jobs:
+  build:
+    name: Build website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # No build step needed — pure HTML/CSS/JS.
+      # Upload the /website directory directly.
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

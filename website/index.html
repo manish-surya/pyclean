@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PyClean — The Python Code Quality Platform. Format, lint, modernize, and inspect your Python projects from a single tool." />
+  <meta name="theme-color" content="#0d1117" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PyClean — The Python Code Quality Platform" />
+  <meta property="og:description" content="One tool. One CLI. One VS Code experience. Everything your Python project needs to stay clean." />
+  <meta property="og:url" content="https://manish-surya.github.io/pyclean/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://manish-surya.github.io/pyclean/og-image.png" />
+
+  <title>PyClean — The Python Code Quality Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">PyClean</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#community">Community</a></li>
+      <li>
+        <a href="https://github.com/manish-surya/pyclean" class="nav-github" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </li>
+    </ul>
+    <button class="nav-mobile-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+
+  <div class="container">
+    <div class="badge fade-in">
+      <span class="badge-dot"></span>
+      v0.2.3 · 164+ VS Code installs · Open Source
+    </div>
+
+    <h1 class="hero-title fade-in delay-1">
+      The Python Code<br />
+      <span class="gradient-text">Quality Platform</span>
+    </h1>
+
+    <p class="hero-desc fade-in delay-2">
+      One tool. One CLI. One VS Code experience.<br />
+      Format, lint, modernize, and inspect your Python projects — beautifully.
+    </p>
+
+    <div class="hero-actions fade-in delay-3">
+      <a href="#install" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Get Started
+      </a>
+      <a href="https://marketplace.visualstudio.com/items?itemName=manish-surya-r.pyclean" class="btn btn-secondary" target="_blank" rel="noopener">
+        Install for VS Code
+      </a>
+    </div>
+
+    <div class="hero-install fade-in delay-4">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-title">Terminal</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="cmd" id="typed-cmd"></span>
+            <span class="cursor" id="cursor">█</span>
+          </div>
+          <div class="terminal-output" id="terminal-output"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHAT IS PYCLEAN ──────────────────────────────────── -->
+<section class="section" id="what">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">What is PyClean?</h2>
+      <p class="section-desc">
+        PyClean is not another formatter. Not another linter. It is the single place where Python
+        developers improve, inspect, understand, modernize, and maintain their projects — without
+        juggling a dozen tools.
+      </p>
+    </div>
+
+    <div class="three-col reveal">
+      <div class="card card-accent-blue">
+        <div class="card-icon">🎯</div>
+        <h3>One Platform</h3>
+        <p>PyClean orchestrates Ruff, Bandit, Vulture, coverage.py, pytest, uv, and pyupgrade into one seamless experience. You configure once and forget the rest.</p>
+      </div>
+      <div class="card card-accent-green">
+        <div class="card-icon">🔒</div>
+        <h3>Privacy First</h3>
+        <p>Every operation is 100% local. Your code never leaves your machine. No telemetry, no cloud APIs, no surprises. PyClean is the tool you can trust with proprietary codebases.</p>
+      </div>
+      <div class="card card-accent-purple">
+        <div class="card-icon">⚡</div>
+        <h3>Blazing Fast</h3>
+        <p>Built on Ruff — the Python linter/formatter written in Rust. What used to take seconds per file now runs across entire repos in milliseconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─────────────────────────────────────────── -->
+<section class="section section-alt" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Everything your project needs</h2>
+      <p class="section-desc">A full quality platform, not just a formatter.</p>
+    </div>
+
+    <div class="features-grid reveal">
+      <div class="feature">
+        <div class="feature-icon">🧹</div>
+        <div>
+          <h3>Format & Fix</h3>
+          <p>Ruff format + auto-fixable lint rules applied in a single pass. Code gets clean, fast.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔍</div>
+        <div>
+          <h3>Lint</h3>
+          <p>800+ Ruff rules covering style, correctness, imports, complexity, and more.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🆙</div>
+        <div>
+          <h3>Modernize</h3>
+          <p>Automatically upgrade Python syntax to your target version using pyupgrade and Ruff UP rules.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🛡️</div>
+        <div>
+          <h3>Security Scan</h3>
+          <p>Bandit-powered security analysis. Find vulnerabilities before they reach production.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💀</div>
+        <div>
+          <h3>Dead Code</h3>
+          <p>Vulture detects unused functions, classes, variables, and imports across your project.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <div>
+          <h3>Coverage</h3>
+          <p>Run your test suite with coverage tracking and instantly see what needs more tests.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🩺</div>
+        <div>
+          <h3>Doctor</h3>
+          <p>Flutter Doctor-style environment health check. Verifies Python, uv, Ruff, Ty, Bandit, and every tool PyClean uses.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div>
+          <h3>Reports</h3>
+          <p>Generate beautiful Markdown, HTML, or JSON reports for CI pipelines, pull requests, and team reviews.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎮</div>
+        <div>
+          <h3>Interactive Review</h3>
+          <p>Review every change block individually — accept, reject, or undo — before anything touches your files.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCREENSHOT PLACEHOLDER ───────────────────────────── -->
+<section class="section" id="preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Two ways to use PyClean</h2>
+      <p class="section-desc">In the terminal or inside VS Code — same quality, same results.</p>
+    </div>
+
+    <div class="preview-grid reveal">
+      <!-- CLI preview -->
+      <div class="preview-card">
+        <div class="preview-label">CLI</div>
+        <div class="terminal terminal-large">
+          <div class="terminal-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="terminal-title">pyclean health</span>
+          </div>
+          <div class="terminal-body terminal-body-large">
+<pre class="terminal-pre"><span class="t-box">╭──────────────────────────────────────────────────╮
+│  PyClean Health  ·  my_project                   │
+╰──────────────────────────────────────────────────╯</span>
+
+  <span class="t-label">Overall Score</span>
+  <span class="t-score">82 / 100</span>   <span class="t-bar-g">██████████████████░░░░</span>   <span class="t-good">Good 🟢</span>
+
+  <span class="t-header">Category Breakdown</span>
+  <span class="t-dim">Formatting</span>   <span class="t-bar-g">████████████████████</span>  <span class="t-num">100</span>
+  <span class="t-dim">Linting</span>      <span class="t-bar-g">██████████████████░░</span>   <span class="t-num">88</span>  <span class="t-up">▲ +3</span>
+  <span class="t-dim">Security</span>     <span class="t-bar-g">███████████████████░</span>   <span class="t-num">95</span>
+  <span class="t-dim">Coverage</span>     <span class="t-bar-y">████████████░░░░░░░░</span>   <span class="t-num">62</span>  <span class="t-dn">▼ -4</span>
+  <span class="t-dim">Dead Code</span>    <span class="t-bar-g">██████████████████░░</span>   <span class="t-num">90</span>
+
+  <span class="t-label">Top Recommendations</span>
+  <span class="t-dim">①</span> Increase test coverage → <span class="t-cmd">pyclean coverage</span>
+  <span class="t-dim">②</span> Review 2 security warnings → <span class="t-cmd">pyclean security</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- VS Code preview -->
+      <div class="preview-card">
+        <div class="preview-label">VS Code Extension</div>
+        <div class="vscode-mock">
+          <div class="vscode-titlebar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="vscode-title">PyClean — my_project</span>
+          </div>
+          <div class="vscode-body">
+            <div class="vscode-sidebar">
+              <div class="vs-section-title">PROJECT HEALTH</div>
+              <div class="vs-score">82 / 100</div>
+              <div class="vs-progress-bar"><div class="vs-progress-fill" style="width:82%"></div></div>
+              <div class="vs-metric"><span>Formatting</span><span class="vs-green">100</span></div>
+              <div class="vs-metric"><span>Linting</span><span class="vs-green">88</span></div>
+              <div class="vs-metric"><span>Security</span><span class="vs-green">95</span></div>
+              <div class="vs-metric"><span>Coverage</span><span class="vs-yellow">62</span></div>
+              <div class="vs-divider"></div>
+              <div class="vs-section-title">QUICK ACTIONS</div>
+              <div class="vs-btn-row">
+                <button class="vs-btn vs-btn-primary">⚡ Clean</button>
+                <button class="vs-btn">🔍 Lint</button>
+              </div>
+              <div class="vs-btn-row">
+                <button class="vs-btn">🛡 Security</button>
+                <button class="vs-btn">📊 Report</button>
+              </div>
+              <div class="vs-divider"></div>
+              <div class="vs-section-title">PENDING REVIEW (3)</div>
+              <div class="vs-file">› utils.py <span class="vs-diff vs-green">+3</span> <span class="vs-diff vs-red">-2</span></div>
+              <div class="vs-file">› models.py <span class="vs-diff vs-green">+5</span> <span class="vs-diff vs-red">-4</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ARCHITECTURE ──────────────────────────────────────── -->
+<section class="section section-alt" id="architecture">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">One engine. Every frontend.</h2>
+      <p class="section-desc">
+        The Core Engine is a Python package. The VS Code extension is a thin graphical shell.
+        Future frontends — Cursor, JetBrains, MCP — reuse the same engine without change.
+      </p>
+    </div>
+
+    <div class="arch-diagram reveal">
+      <div class="arch-row arch-frontends">
+        <div class="arch-node arch-node-ext">VS Code<br/><small>Extension</small></div>
+        <div class="arch-node arch-node-cli">CLI<br/><small>pyclean</small></div>
+        <div class="arch-node arch-node-future">Future<br/><small>Cursor / JetBrains</small></div>
+      </div>
+
+      <div class="arch-arrows">
+        <div class="arch-arrow"></div>
+        <div class="arch-arrow-label">JSON subprocess calls</div>
+      </div>
+
+      <div class="arch-row arch-engine">
+        <div class="arch-node arch-node-engine">
+          <span class="arch-engine-icon">⚡</span>
+          PyClean Core Engine
+          <small>Python package · all business logic</small>
+        </div>
+      </div>
+
+      <div class="arch-arrows">
+        <div class="arch-arrow"></div>
+        <div class="arch-arrow-label">subprocess orchestration</div>
+      </div>
+
+      <div class="arch-row arch-tools">
+        <div class="arch-node arch-node-tool">Ruff</div>
+        <div class="arch-node arch-node-tool">Bandit</div>
+        <div class="arch-node arch-node-tool">Vulture</div>
+        <div class="arch-node arch-node-tool">coverage.py</div>
+        <div class="arch-node arch-node-tool">pytest</div>
+        <div class="arch-node arch-node-tool">uv</div>
+        <div class="arch-node arch-node-tool">Ty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INSTALL ───────────────────────────────────────────── -->
+<section class="section" id="install">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Get started in 30 seconds</h2>
+    </div>
+
+    <div class="install-grid reveal">
+      <!-- VS Code -->
+      <div class="install-card install-card-featured">
+        <div class="install-card-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 19.986V4.014a1.5 1.5 0 0 0-.85-1.427zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
+          <h3>VS Code Extension</h3>
+        </div>
+        <p>The graphical experience. Click buttons, review diffs, see your project health score in real time.</p>
+        <div class="install-step">
+          <div class="step-num">1</div>
+          <div>Open VS Code → Extensions → search <code>PyClean</code></div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">2</div>
+          <div>Install <strong>PyClean</strong> by manish-surya-r</div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">3</div>
+          <div>Open a Python file → click ⚡ in the editor title bar</div>
+        </div>
+        <a href="https://marketplace.visualstudio.com/items?itemName=manish-surya-r.pyclean" class="btn btn-primary btn-full" target="_blank" rel="noopener">
+          Install from Marketplace →
+        </a>
+        <a href="#" class="btn btn-ghost btn-full" style="opacity:0.5;cursor:default;" title="Coming soon">
+          Install from Open VSX (coming soon)
+        </a>
+      </div>
+
+      <!-- CLI -->
+      <div class="install-card">
+        <div class="install-card-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <h3>CLI (coming in v0.3.0)</h3>
+        </div>
+        <p>The terminal experience. Works in CI, pre-commit hooks, and scripts.</p>
+        <div class="code-block">
+          <div class="code-block-header"><span>pip / uv</span></div>
+          <pre><code><span class="t-dim"># with pip</span>
+pip install pyclean
+
+<span class="t-dim"># with uv (recommended)</span>
+uv tool install pyclean</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header"><span>Usage</span></div>
+          <pre><code>pyclean clean .
+pyclean doctor
+pyclean health
+pyclean report --format html</code></pre>
+        </div>
+        <div class="coming-soon-badge">⏳ CLI available in v0.3.0</div>
+      </div>
+    </div>
+
+    <!-- PyPI badge area -->
+    <div class="links-row reveal">
+      <a href="https://marketplace.visualstudio.com/items?itemName=manish-surya-r.pyclean" class="link-pill" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 19.986V4.014a1.5 1.5 0 0 0-.85-1.427zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
+        VS Code Marketplace
+      </a>
+      <a href="https://pypi.org/project/pyclean/" class="link-pill" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.152 2.225c2.532 0 4.593.81 4.593 1.81v1.19c0 .53-.747 1.015-1.935 1.34v-.675c0-.598-1.186-1.084-2.658-1.084s-2.658.486-2.658 1.084v.675c-1.188-.325-1.935-.81-1.935-1.34V4.035c0-1 2.061-1.81 4.593-1.81zm0 3.88c2.532 0 4.593.81 4.593 1.81v7.26c0 1-2.061 1.81-4.593 1.81s-4.593-.81-4.593-1.81V7.915c0-1 2.061-1.81 4.593-1.81z"/></svg>
+        PyPI (v0.3.0)
+      </a>
+      <a href="https://github.com/manish-surya/pyclean" class="link-pill" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://open-vsx.org/" class="link-pill link-pill-dim" title="Coming soon" style="opacity:0.45;cursor:default;">
+        Open VSX (soon)
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROADMAP ────────────────────────────────────────────── -->
+<section class="section section-alt" id="roadmap">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Roadmap</h2>
+      <p class="section-desc">PyClean is actively developed. Here's what's coming.</p>
+    </div>
+
+    <div class="roadmap reveal">
+      <div class="roadmap-item roadmap-done">
+        <div class="roadmap-marker">✅</div>
+        <div class="roadmap-content">
+          <div class="roadmap-version">v0.2.3 <span class="roadmap-status status-done">Current</span></div>
+          <p>VS Code extension with Ruff + Black formatting, interactive diff review, per-block accept/reject.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item roadmap-active">
+        <div class="roadmap-marker">🔨</div>
+        <div class="roadmap-content">
+          <div class="roadmap-version">v0.3.0 <span class="roadmap-status status-active">In Development</span></div>
+          <p>Core Engine as Python package. Modern CLI with Rich terminal output. Doctor command. Full CI/CD pipeline. Architecture refactor.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-marker">🔜</div>
+        <div class="roadmap-content">
+          <div class="roadmap-version">v0.4.0</div>
+          <p>Enhanced interactive review (navigation, undo, keyboard shortcuts). Modernize command. Doctor --fix auto-installer.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-marker">🔜</div>
+        <div class="roadmap-content">
+          <div class="roadmap-version">v0.5.0</div>
+          <p>Project health score. Dependency analysis. Full VS Code Dashboard webview.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-marker">🔜</div>
+        <div class="roadmap-content">
+          <div class="roadmap-version">v0.6.0</div>
+          <p>Security scanning (Bandit), dead code detection (Vulture), coverage and test integration.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-marker">🔜</div>
+        <div class="roadmap-content">
+          <div class="roadmap-version">v0.7.0</div>
+          <p>Reports (Markdown, HTML, JSON). CI integration guide. Pre-commit hooks. Documentation website.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-item roadmap-goal">
+        <div class="roadmap-marker">🏆</div>
+        <div class="roadmap-content">
+          <div class="roadmap-version">v1.0.0 <span class="roadmap-status status-goal">Goal</span></div>
+          <p>Production release. Plugin SDK. Polished Dashboard. Open VSX support. Documentation website. Stable public API.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMMUNITY ─────────────────────────────────────────── -->
+<section class="section" id="community">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Join the Community</h2>
+      <p class="section-desc">
+        PyClean is built in the open. Everything happens on GitHub.
+      </p>
+    </div>
+
+    <div class="community-grid reveal">
+      <a href="https://github.com/manish-surya/pyclean/discussions" class="community-card" target="_blank" rel="noopener">
+        <div class="community-icon">💬</div>
+        <h3>Discussions</h3>
+        <p>Ask questions, share ideas, show off what you've built, and connect with other PyClean users.</p>
+        <span class="community-link">Open Discussions →</span>
+      </a>
+
+      <a href="https://github.com/manish-surya/pyclean/issues/new/choose" class="community-card" target="_blank" rel="noopener">
+        <div class="community-icon">🐛</div>
+        <h3>Report a Bug</h3>
+        <p>Found something wrong? Open an issue with our structured template and we'll investigate quickly.</p>
+        <span class="community-link">Open Issue →</span>
+      </a>
+
+      <a href="https://github.com/manish-surya/pyclean/issues/new/choose" class="community-card" target="_blank" rel="noopener">
+        <div class="community-icon">💡</div>
+        <h3>Request a Feature</h3>
+        <p>Have an idea for PyClean? We want to hear it. Submit a feature request and let's discuss.</p>
+        <span class="community-link">Request Feature →</span>
+      </a>
+
+      <a href="https://github.com/manish-surya/pyclean/blob/main/CONTRIBUTING.md" class="community-card" target="_blank" rel="noopener">
+        <div class="community-icon">🤝</div>
+        <h3>Contribute</h3>
+        <p>Code, docs, tests, design — all contributions are welcome. Read the contributing guide to get started.</p>
+        <span class="community-link">Contributing Guide →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTRIBUTING ──────────────────────────────────────── -->
+<section class="section section-alt" id="contributing">
+  <div class="container">
+    <div class="contribute-banner reveal">
+      <div class="contribute-text">
+        <h2>Built with contributors like you</h2>
+        <p>
+          PyClean is MIT-licensed and welcomes contributions of all kinds.
+          Whether you're fixing a typo, writing a test, or implementing a new command —
+          you're helping build the best Python developer tool in the ecosystem.
+        </p>
+        <div class="contribute-actions">
+          <a href="https://github.com/manish-surya/pyclean/blob/main/CONTRIBUTING.md" class="btn btn-primary" target="_blank" rel="noopener">
+            Read the Guide
+          </a>
+          <a href="https://github.com/manish-surya/pyclean/issues?q=label%3A%22good+first+issue%22" class="btn btn-secondary" target="_blank" rel="noopener">
+            Good First Issues
+          </a>
+        </div>
+      </div>
+      <div class="contribute-code">
+        <div class="code-block">
+          <div class="code-block-header"><span>Get started</span></div>
+          <pre><code><span class="t-dim"># Clone and set up</span>
+git clone https://github.com/manish-surya/pyclean
+cd pyclean
+uv sync --dev
+
+<span class="t-dim"># Run tests</span>
+pytest
+
+<span class="t-dim"># Open in VS Code</span>
+code .</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DISCUSSIONS ───────────────────────────────────────── -->
+<section class="section" id="discussions">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Discuss</h2>
+      <p class="section-desc">
+        Comments here are powered by <strong>GitHub Discussions</strong> via Giscus.
+        Sign in with your GitHub account to participate.
+      </p>
+    </div>
+
+    <div class="giscus-container reveal">
+      <script src="https://giscus.app/client.js"
+        data-repo="manish-surya/pyclean"
+        data-repo-id="REPLACE_WITH_REPO_ID"
+        data-category="Website Comments"
+        data-category-id="REPLACE_WITH_CATEGORY_ID"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="dark_dimmed"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+      <!-- Fallback message shown before Giscus loads or if IDs not yet configured -->
+      <noscript>
+        <div class="giscus-fallback">
+          <p>Comments require JavaScript. <a href="https://github.com/manish-surya/pyclean/discussions" target="_blank" rel="noopener">Join the discussion on GitHub →</a></p>
+        </div>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">PyClean</span>
+        </div>
+        <p class="footer-tagline">The Python Code Quality Platform</p>
+        <p class="footer-sub">MIT License · Built in the open</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/manish-surya/pyclean" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://marketplace.visualstudio.com/items?itemName=manish-surya-r.pyclean" target="_blank" rel="noopener">VS Code Marketplace</a></li>
+          <li><a href="https://pypi.org/project/pyclean/" target="_blank" rel="noopener">PyPI</a></li>
+          <li><a href="https://github.com/manish-surya/pyclean/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://github.com/manish-surya/pyclean/discussions" target="_blank" rel="noopener">Discussions</a></li>
+          <li><a href="https://github.com/manish-surya/pyclean/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a href="https://github.com/manish-surya/pyclean/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a></li>
+          <li><a href="https://github.com/manish-surya/pyclean/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://github.com/manish-surya/pyclean/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a></li>
+          <li><a href="https://github.com/manish-surya/pyclean/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></li>
+          <li><a href="https://github.com/manish-surya/pyclean/blob/main/SUPPORT.md" target="_blank" rel="noopener">Support</a></li>
+          <li><a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener">Ruff Docs ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024–2025 PyClean contributors. MIT License.</p>
+      <p class="footer-built">Built with ❤️ for the Python community</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

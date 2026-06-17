@@ -1,0 +1,206 @@
+{
+  "name": "pyclean",
+  "displayName": "PyClean — Python Formatter & Linter",
+  "description": "Privacy-friendly Python formatter powered by Black + Ruff. Validates syntax, auto-fixes lint issues, and shows an interactive diff before applying any changes — your code never leaves your machine.",
+  "version": "0.2.3",
+  "publisher": "manish-surya-r",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manish-surya-r/pyclean-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/manish-surya-r/pyclean-vscode/issues"
+  },
+  "homepage": "https://github.com/manish-surya-r/pyclean-vscode#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "python",
+    "formatter",
+    "black",
+    "ruff",
+    "pep8",
+    "linter",
+    "beautifier",
+    "pyclean",
+    "code quality",
+    "auto-fix"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pyclean.beautifyFile",
+        "title": "PyClean: Beautify Current Python File",
+        "category": "PyClean",
+        "icon": "$(wand)"
+      },
+      {
+        "command": "pyclean.beautifySelection",
+        "title": "PyClean: Beautify Selected Python Code",
+        "category": "PyClean",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "pyclean.checkFile",
+        "title": "PyClean: Check Python File (Syntax + Lint)",
+        "category": "PyClean",
+        "icon": "$(search)"
+      },
+      {
+        "command": "pyclean.showOutput",
+        "title": "PyClean: Show Output Panel",
+        "category": "PyClean",
+        "icon": "$(output)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "pyclean.beautifyFile",
+          "when": "editorLangId == python",
+          "group": "navigation@0"
+        },
+        {
+          "command": "pyclean.checkFile",
+          "when": "editorLangId == python",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "pyclean.beautifyFile",
+          "when": "editorLangId == python",
+          "group": "1_modification@10"
+        },
+        {
+          "command": "pyclean.beautifySelection",
+          "when": "editorLangId == python && editorHasSelection",
+          "group": "1_modification@11"
+        },
+        {
+          "command": "pyclean.checkFile",
+          "when": "editorLangId == python",
+          "group": "1_modification@12"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pyclean.beautifyFile",
+          "when": "editorLangId == python"
+        },
+        {
+          "command": "pyclean.beautifySelection",
+          "when": "editorLangId == python && editorHasSelection"
+        },
+        {
+          "command": "pyclean.checkFile",
+          "when": "editorLangId == python"
+        },
+        {
+          "command": "pyclean.showOutput"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PyClean",
+      "properties": {
+        "pyclean.pythonPath": {
+          "type": "string",
+          "default": "auto",
+          "markdownDescription": "Python executable used to run Black and Ruff. `auto` detects automatically (tries the VS Code Python extension first, then `python3`, then `python`). Set a full path — e.g. `/usr/bin/python3` or `C:\\Python311\\python.exe` — if auto-detection fails.",
+          "order": 1
+        },
+        "pyclean.lineLength": {
+          "type": "number",
+          "default": 88,
+          "minimum": 40,
+          "maximum": 140,
+          "markdownDescription": "Maximum line length passed to both Black and Ruff (default: `88`, the Black default). Common values: `79` (PEP 8), `88` (Black), `100`, `120`.",
+          "order": 2
+        },
+        "pyclean.runRuffFix": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Run `ruff check --fix` **before** Black to auto-fix lint issues. Recommended — Ruff handles import sorting, unused variables, and many other issues that Black does not touch.",
+          "order": 3
+        },
+        "pyclean.showDiffBeforeApply": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show a side-by-side diff and ask for confirmation (**Accept All** / **Reject All**) before modifying your file. Disable for instant, no-questions formatting.",
+          "order": 4
+        },
+        "pyclean.timeoutMs": {
+          "type": "number",
+          "default": 15000,
+          "minimum": 3000,
+          "maximum": 60000,
+          "markdownDescription": "Timeout (ms) for Black/Ruff subprocesses. Increase for very large files (default: `15000` ms). Maximum: `60000` ms.",
+          "order": 5
+        },
+        "pyclean.showStatusBarButton": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the PyClean button in the VS Code status bar.",
+          "order": 6
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pyclean",
+          "title": "PyClean",
+          "icon": "media/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "pyclean": [
+        {
+          "id": "pycleanSidebar",
+          "name": "PyClean Actions",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc --watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vscode/vsce": "^3.9.1",
+    "eslint": "^8.57.1",
+    "typescript": "^5.9.3"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:python",
+    "onView:pycleanSidebar",
+    "onCommand:pyclean.beautifyFile",
+    "onCommand:pyclean.beautifySelection",
+    "onCommand:pyclean.checkFile",
+    "onCommand:pyclean.showOutput"
+  ]
+}
