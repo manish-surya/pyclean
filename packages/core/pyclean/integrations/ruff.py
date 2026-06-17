@@ -55,6 +55,7 @@ class RuffIntegration(ToolIntegration):
         select: list[str] | None = None,
         ignore: list[str] | None = None,
         fix: bool = False,
+        extra_args: list[str] | None = None,
     ) -> tuple[RunResult, list[Diagnostic]]:
         """
         Run `ruff check` and return the raw result plus parsed Diagnostics.
@@ -71,6 +72,8 @@ class RuffIntegration(ToolIntegration):
             cmd += ["--ignore", ",".join(ignore)]
         if fix:
             cmd.append("--fix")
+        if extra_args:
+            cmd.extend(extra_args)
         cmd.append(str(target))
 
         result = self.runner.run(cmd)

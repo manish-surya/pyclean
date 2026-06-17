@@ -61,6 +61,47 @@ class FormatterEngine:
 
         return result
 
+    def diff_file(self, path: Path) -> str | None:
+        """
+        Return a unified diff of what formatting would change.
+
+        Returns None if the file needs no changes, or if the formatter
+        is unavailable.
+        """
+        import difflib
+        import shutil
+        import tempfile
+
+        if not path.exists():
+            return None
+
+        python = self._python()
+        original = path.read_text(encoding="utf-8")
+
+        # Format a temp copy, compare
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp = Path(tmp_dir) / path.name
+            tmp.write_text(original, encoding="utf-8")
+            result = self._run_format(python, tmp, check_only=False)
+            if result.status != "success":
+                return None
+            modified = tmp.read_text(encoding="utf-8")
+
+        if original == modified:
+            return None
+
+        orig_lines = original.splitlines(keepends=True)
+        mod_lines = modified.splitlines(keepends=True)
+        diff = "".join(
+            difflib.unified_diff(
+                orig_lines,
+                mod_lines,
+                fromfile=f"a/{path.name}",
+                tofile=f"b/{path.name}",
+            )
+        )
+        return diff or None
+
     def format_file(self, path: Path, check_only: bool = False) -> AnalysisResult:
         """Format a file on disk."""
         python = self._python()

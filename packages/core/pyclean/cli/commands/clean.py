@@ -98,8 +98,16 @@ def clean(
             f"Cleaning [bold]{len(target_files)}[/bold] file(s)…", total=len(target_files)
         )
 
+        diffs: dict[str, str] = {}
+
         for f in target_files:
             progress.update(task, description=f"Cleaning [cyan]{f.name}[/cyan]…")
+
+            if diff:
+                d = formatter.diff_file(f)
+                if d:
+                    diffs[str(f)] = d
+
             fmt_result = formatter.format_file(f, check_only=check)
             if fmt_result.status == "success" and not check:
                 fix_result = analyzer.lint(f, fix=True)
@@ -110,6 +118,12 @@ def clean(
     if output_json:
         _output_json(results, "clean")
         raise typer.Exit(_exit_code(results))
+
+    if diff and diffs:
+        from rich.syntax import Syntax
+        for fname, d in diffs.items():
+            console.print(f"\n[dim]{fname}[/dim]")
+            console.print(Syntax(d, "diff", theme="monokai"))
 
     _render_results(results, check=check, quiet=quiet)
     raise typer.Exit(_exit_code(results))
@@ -126,7 +140,7 @@ def _exit_code(results: list[AnalysisResult]) -> int:
 
 def _output_json(results: list[AnalysisResult], command: str) -> None:
     payload = {
-        "version": "0.3.0",
+        "version": "0.4.0",
         "command": command,
         "status": "error" if any(r.status == "error" for r in results) else "success",
         "results": [r.model_dump(mode="json") for r in results],

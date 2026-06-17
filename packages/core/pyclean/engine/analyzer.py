@@ -27,7 +27,9 @@ class AnalyzerEngine:
     def _python(self) -> str:
         return resolve_python()
 
-    def lint(self, target: Path, fix: bool = False) -> AnalysisResult:
+    def lint(
+        self, target: Path, fix: bool = False, extra_args: list[str] | None = None
+    ) -> AnalysisResult:
         """
         Lint target file or directory.
 
@@ -52,6 +54,7 @@ class AnalyzerEngine:
             select=self.config.ruff_select or None,
             ignore=self.config.ruff_ignore or None,
             fix=fix,
+            extra_args=extra_args or [],
         )
 
         # Ruff exits 1 when it finds issues (not an error)

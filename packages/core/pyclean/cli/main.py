@@ -15,6 +15,8 @@ from pyclean.cli.console import console
 from pyclean.cli.commands.clean import clean
 from pyclean.cli.commands.lint import lint
 from pyclean.cli.commands.fix import fix
+from pyclean.cli.commands.modernize import modernize
+from pyclean.cli.commands.review import review
 from pyclean.cli.commands.doctor import doctor
 from pyclean.cli.commands.init import init
 
@@ -30,6 +32,8 @@ app = typer.Typer(
 app.command("clean", help="Format and fix Python code.")(clean)
 app.command("lint", help="Report lint issues without modifying code.")(lint)
 app.command("fix", help="Auto-fix lint issues in place.")(fix)
+app.command("modernize", help="Upgrade Python syntax to a target version.")(modernize)
+app.command("review", help="Interactively review proposed changes before applying.")(review)
 app.command("doctor", help="Check your Python environment.")(doctor)
 app.command("init", help="Initialize PyClean config in the current project.")(init)
 
