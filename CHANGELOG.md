@@ -1,6 +1,47 @@
 # Changelog
 
-## [Unreleased] — v0.6.0 (develop/v0.6.0)
+## [Unreleased] — v0.7.0 (develop/v0.7.0)
+
+### New Command
+
+- **`pyclean report`** — Comprehensive project quality report. Runs health, security, dead code, coverage, and test checks concurrently and outputs results in multiple formats.
+
+  - **`--format terminal`** (default): Rich panels per section with tables, progress bars, colour-coded hotspots
+  - **`--format markdown`**: Full Markdown document with summary table and per-section detail tables
+  - **`--format html`**: Self-contained dark-theme HTML with block progress bars, severity badges, XSS-safe via `html.escape`
+  - **`--format json`**: Enriched JSON with raw section data (categories, issues, items, files, failure lists)
+  - **`--output FILE`**: Write report to file instead of stdout
+  - **`--include`**: Comma-separated section whitelist (`health,security,deadcode,coverage,testing`)
+  - **`--exclude`**: Comma-separated section blacklist
+  - **`--coverage-threshold N`**: Minimum coverage % passed through to coverage section
+  - **`--coverage-source PKG`**: Source package for coverage measurement
+  - Exit 0 when all included sections pass; exit 1 when any section fails
+
+### New Models
+
+- `ReportSection`: per-section name, title, passed, score (optional), summary, duration_s, error
+- `FullReport`: aggregates all sections; computed `overall_passed` (all pass), `overall_score` (mean of scored sections), `failed_sections`, `project_name`, `to_dict()`
+
+### New Engine
+
+- `ReportEngine`: `ThreadPoolExecutor(max_workers=4)` runs all 5 section engines concurrently; attaches raw result objects to `FullReport` for rich formatting; preserves stable section order
+
+### New Package: `pyclean.formatters`
+
+- `terminal.py`: Rich-formatted per-section panels
+- `markdown.py`: Markdown document with summary and detail tables
+- `html.py`: Self-contained dark-theme HTML; `_e()` helper wraps `html.escape`
+- `json_fmt.py`: Enriched JSON serialiser over `FullReport.to_dict()`
+
+### Testing
+
+- 49 new tests: `test_report.py` (36 unit), `test_cli_v07.py` (13 CLI)
+- Covers: FullReport computed properties, all four formatters, section filtering, file output, coverage options, exit codes
+- Total: **308 passed, 1 skipped**
+
+---
+
+## [v0.6.0] — develop/v0.6.0
 
 ### New Commands
 
