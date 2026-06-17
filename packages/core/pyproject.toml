@@ -1,0 +1,111 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyclean"
+version = "1.0.0"
+description = "The Python Code Quality Platform — format, lint, analyze, modernize, and maintain Python projects."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Manish", email = "mxr809@case.edu" }]
+keywords = [
+    "python", "formatter", "linter", "ruff", "code-quality",
+    "developer-tools", "bandit", "vulture", "pytest", "coverage",
+    "security", "dead-code", "static-analysis",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pydantic>=2.7.0",
+    "tomllib>=2.0.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.14.0",
+    "pytest-json-report>=1.5.0",
+]
+docs = [
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.25.0",
+]
+
+[project.scripts]
+pyclean = "pyclean.cli.main:app"
+
+[project.entry-points."pyclean.plugins"]
+# Built-in plugins (none by default — third-party packages register here)
+
+[project.urls]
+Homepage = "https://pyclean.dev"
+Documentation = "https://pyclean.dev"
+Repository = "https://github.com/manish-surya/pyclean"
+Issues = "https://github.com/manish-surya/pyclean/issues"
+Changelog = "https://github.com/manish-surya/pyclean/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pyclean"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/pyclean",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+]
+
+# ── PyClean self-configuration ────────────────────────────────────────────────
+[tool.pyclean]
+target_python = "3.10"
+timeout_ms = 30000
+exclude = ["build/", "dist/", ".venv/", "__pycache__/"]
+
+[tool.pyclean.security]
+min_severity = "LOW"
+min_confidence = "LOW"
+
+[tool.pyclean.health]
+weights = { linting = 0.35, formatting = 0.20, type_safety = 0.20, security = 0.15, dead_code = 0.10 }
+
+# ── Pytest ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=pyclean --cov-report=term-missing --cov-report=html"
+
+[tool.coverage.run]
+source = ["pyclean"]
+omit = ["tests/*"]
+
+# ── Ruff ──────────────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]   # allow assert in tests
