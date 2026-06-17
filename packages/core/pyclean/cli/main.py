@@ -27,6 +27,7 @@ from pyclean.cli.commands.coverage import coverage
 from pyclean.cli.commands.test import test
 from pyclean.cli.commands.benchmark import benchmark
 from pyclean.cli.commands.profile import profile
+from pyclean.cli.commands.report import report
 
 app = typer.Typer(
     name="pyclean",
@@ -52,6 +53,7 @@ app.command("coverage", help="Measure test coverage via coverage.py.")(coverage)
 app.command("test", help="Run tests via pytest with a Rich summary.")(test)
 app.command("benchmark", help="Micro-benchmark Python code via timeit.")(benchmark)
 app.command("profile", help="Profile a Python script via cProfile.")(profile)
+app.command("report", help="Generate a comprehensive project quality report.")(report)
 
 
 def _version_callback(value: bool) -> None:
