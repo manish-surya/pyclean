@@ -1,5 +1,28 @@
 # Changelog
 
+## [Unreleased] — v0.4.0 (develop/v0.4.0)
+
+### New Commands
+- `pyclean modernize` — upgrade Python syntax to a target version using pyupgrade. Supports `--check` (preview), `--python 3.12` (target), `--json`, `--quiet`. Shows per-file table of outdated constructs.
+- `pyclean review` — **interactive diff review** (signature feature). Shows each fixable change as a unified diff. Keys: `a`=accept, `r`=reject, `A`=accept all, `R`=reject all, `u`=undo, `e`=explain (opens rule docs), `q`=quit. Applies accepted changes automatically. `--auto-accept` for non-interactive use.
+
+### Enhancements
+- `pyclean clean --diff`: shows a Rich syntax-highlighted unified diff before applying formatting changes
+- `pyclean fix --unsafe`: enables Ruff unsafe fixes; `--ignore` flag added; per-file results table with fixed count and rules
+- `pyclean fix --json`: structured JSON output with `stats.elapsed_ms`
+- `RuffIntegration.check()` and `AnalyzerEngine.lint()` now accept `extra_args` for pass-through flags
+
+### Models
+- `ReviewSession`, `Change`, `ChangeStatus` Pydantic v2 models for tracking accept/reject state across a review pass
+- `ReviewSession.from_ruff_diagnostics()`: builds a session from fixable Diagnostic objects
+- `ModernizeEngine`: file + in-memory modernization, graceful fallback when pyupgrade absent
+
+### Testing
+- 45 new tests: `test_review.py` (22), `test_modernize.py` (9), `test_cli_v04.py` (14)
+- Total: 117 passing, 1 skipped
+
+---
+
 ## [Unreleased] — v0.3.0 (develop/v0.3.0)
 
 ### Architecture
